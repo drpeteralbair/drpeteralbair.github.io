@@ -83,6 +83,39 @@ nav.top a:hover{color:var(--gold)}
 html[lang="en"] .lang{font-family:'Cairo';letter-spacing:0;font-size:.85rem}
 .lang:hover{border-color:var(--gold);color:#E7C68F}
 
+/* phone menu: the tab row, folded into a quiet pill under 820px */
+details.menu{display:none;position:static}
+details.menu > summary{
+  list-style:none;cursor:pointer;
+  font-family:'Lato',sans-serif;font-size:.72rem;letter-spacing:.1em;
+  border:1px solid var(--gold-line);color:var(--gold);
+  padding:6px 12px;border-radius:999px;line-height:1.4;white-space:nowrap;
+}
+html[lang="en"] details.menu > summary{font-family:'Cairo';letter-spacing:0;font-size:.85rem}
+details.menu > summary::-webkit-details-marker{display:none}
+details.menu > summary::after{
+  content:"";display:inline-block;width:6px;height:6px;margin-inline-start:8px;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:translateY(-2px) rotate(45deg);transition:transform .2s;
+}
+details.menu[open] > summary{border-color:var(--gold);color:#E7C68F}
+details.menu[open] > summary::after{transform:translateY(1px) rotate(-135deg)}
+details.menu > nav.drawer{
+  position:absolute;top:100%;inset-inline:16px;
+  display:flex;flex-direction:column;padding:6px;overflow:hidden;
+  background:#0B1D31;
+  border:1px solid var(--gold-line);border-top:0;
+  border-radius:0 0 14px 14px;
+  box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+details.menu > nav.drawer a{
+  display:block;padding:13px 16px;border-radius:0;
+  color:var(--cream);text-decoration:none;font-weight:600;font-size:1rem;
+}
+details.menu > nav.drawer a + a{border-top:1px solid var(--gold-faint)}
+details.menu > nav.drawer a:hover,
+details.menu > nav.drawer a:active{color:var(--gold);background:rgba(201,164,106,.09)}
+
 /* ---------- buttons ---------- */
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:9px;
@@ -242,6 +275,10 @@ footer.site a{color:var(--body);text-decoration:none;border-bottom:1px solid var
 footer.site a:hover{color:var(--gold)}
 
 /* ---------- wider ---------- */
+@media (max-width:819px){
+  details.menu{display:block;margin-inline-start:auto}
+  header.site .wrap > .lang{margin-inline-start:0}
+}
 @media (min-width:620px){
   .cards{grid-template-columns:1fr 1fr}
 }
