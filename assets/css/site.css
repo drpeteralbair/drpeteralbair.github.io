@@ -140,6 +140,24 @@ section.block.tint{background:var(--navy-2);border-top:1px solid var(--gold-fain
 .section-head h2{font-size:clamp(1.6rem,4.6vw,2.1rem);color:var(--cream);margin:10px 0 12px}
 .section-head p{color:var(--muted);font-size:1rem}
 
+/* ---------- gallery ---------- */
+#gallery .section-head{max-width:52ch}
+.gal-line{line-height:1.5}
+.gal-line a{
+  color:var(--gold);text-decoration:none;
+  border-bottom:2px solid rgba(201,164,106,.45);padding-bottom:2px;
+  transition:border-color .2s,color .2s;
+}
+.gal-line a:hover{border-bottom-color:var(--gold);color:#E7C68F}
+.gal-alt{
+  font-family:'Lato',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.04em;
+  color:rgba(231,223,209,.62);margin:6px 0 0;line-height:1.7;
+}
+html[lang="ar"] .gal-alt{font-family:'Lato';font-size:.9rem}
+html[lang="en"] .gal-alt{font-family:'Cairo';font-size:1rem;letter-spacing:0}
+.gal-alt a{color:rgba(201,164,106,.85);text-decoration:none;border-bottom:1px solid rgba(201,164,106,.35)}
+.gal-alt a:hover{color:var(--gold);border-bottom-color:var(--gold)}
+
 /* ---------- about ---------- */
 .about{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
 .about .badge{
