@@ -1,0 +1,102 @@
+/* Educational content — flip cards and the two clinic cards. */
+.edu-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.edu-card{
+  display:grid;
+  perspective:1400px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  border-radius:var(--radius);
+}
+.edu-flip{
+  grid-area:1/1;
+  display:grid;
+  transform-style:preserve-3d;
+  -webkit-transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.2,.72,.18,1);
+}
+.edu-face{
+  grid-area:1/1;
+  background:rgba(248,244,236,.045);
+  border:1px solid var(--gold-faint);
+  border-radius:var(--radius);
+  padding:20px 20px 22px;
+  backface-visibility:hidden;
+  -webkit-backface-visibility:hidden;
+  min-width:0;
+}
+/* front: the number of the point, nothing else */
+.edu-front{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:40px 20px;
+}
+.edu-front .num{
+  font-family:'Lato',sans-serif;font-weight:700;font-size:1.85rem;
+  letter-spacing:.16em;color:var(--gold);line-height:1;
+}
+.edu-front .rule{width:28px;height:1px;background:var(--gold-faint)}
+.edu-front .hint{
+  font-family:'Lato',sans-serif;font-size:.63rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--muted);line-height:1;
+}
+html[lang="ar"] .edu-front .hint{
+  font-family:'Cairo',sans-serif;font-size:.76rem;letter-spacing:.02em;
+  text-transform:none;
+}
+/* back: the fact itself */
+.edu-back{transform:rotateY(180deg)}
+.edu-back .num{
+  font-family:'Lato',sans-serif;font-size:.68rem;letter-spacing:.18em;
+  color:var(--gold);font-weight:700;line-height:1;
+}
+html[lang="ar"] .edu-back .num{font-family:'Lato';letter-spacing:.16em}
+.edu-card h3{
+  font-size:1.05rem;color:var(--cream);margin:10px 0 0;line-height:1.5;
+}
+html[lang="en"] .edu-card h3{font-family:'Lato';font-weight:900;font-size:1.08rem;line-height:1.35}
+.edu-card p{
+  color:var(--muted);font-size:.95rem;line-height:1.85;margin-top:8px;
+}
+html[lang="en"] .edu-card p{line-height:1.65}
+/* flip: hover on a mouse, tap on a touch screen, Enter or Space on a keyboard */
+.edu-card.is-flipped .edu-flip,
+.edu-card:focus-visible .edu-flip{transform:rotateY(180deg)}
+@media (hover:hover) and (pointer:fine){
+  .edu-card:hover .edu-flip{transform:rotateY(180deg)}
+}
+.edu-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  .edu-flip{transition:none}
+}
+@media (min-width:620px){
+  .edu-grid{grid-template-columns:1fr 1fr;gap:18px}
+}
+@media (min-width:820px){
+  .edu-face{padding:24px 26px 26px}
+  .edu-front{padding:46px 26px}
+  .edu-front .num{font-size:2.1rem}
+  .edu-card h3{font-size:1.12rem}
+  .edu-grid{gap:20px}
+}
+/* the two clinic cards: no number, no flip, gold tint and a Book button */
+.edu-card.edu-clinic{
+  display:block;cursor:default;
+  background:linear-gradient(160deg,rgba(201,164,106,.15),rgba(201,164,106,.05));
+  border:1px solid var(--gold-line);
+  padding:22px 22px 24px;
+}
+.edu-clinic .clabel{
+  font-family:'Lato',sans-serif;font-size:.62rem;font-weight:700;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--gold);line-height:1;
+}
+html[lang="ar"] .edu-clinic .clabel{
+  font-family:'Cairo',sans-serif;font-size:.76rem;letter-spacing:.02em;
+  text-transform:none;
+}
+.edu-clinic h3{margin-top:12px}
+.edu-clinic p{color:rgba(248,244,236,.82)}
+.edu-clinic .edu-cta{margin-top:18px;font-size:.9rem;padding:11px 20px}
+html[lang="ar"] .edu-clinic .edu-cta{font-family:'Cairo',sans-serif;font-size:.95rem}
+.edu-clinic .edu-cta:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+@media (min-width:820px){
+  .edu-card.edu-clinic{padding:26px 26px 28px}
+}
