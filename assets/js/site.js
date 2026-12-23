@@ -7,3 +7,18 @@
     });
   }
 })();
+
+/* Phone menu: close it after a jump, and on Escape. */
+(function () {
+  var menu = document.querySelector('details.menu');
+  if (!menu) return;
+  menu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { menu.removeAttribute('open'); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && menu.hasAttribute('open')) menu.removeAttribute('open');
+  });
+  document.addEventListener('click', function (e) {
+    if (menu.hasAttribute('open') && !menu.contains(e.target)) menu.removeAttribute('open');
+  });
+})();
