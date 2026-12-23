@@ -1,0 +1,245 @@
+/* Dr. Peter Albair Clinic — site styles
+   One landing page, bands that flow one into the next, restrained cards and
+   almost no chrome around the content. Palette comes from the printed
+   catalogue: deep navy ground, gold hairlines, cream page cards, Lato for
+   Latin and Cairo for Arabic. */
+
+:root{
+  --ink:#0B1D33;
+  --ink-2:#091827;
+  --navy:#17395C;
+  --navy-2:#122F4F;
+  --gold:#C9A46A;
+  --gold-2:#9C7A52;
+  --gold-line:rgba(201,164,106,.42);
+  --gold-faint:rgba(201,164,106,.22);
+  --cream:#F8F4EC;
+  --cream-2:#EFE8DA;
+  --body:#E7DFD1;
+  --muted:rgba(231,223,209,.72);
+  --card-ink:#17395C;
+  --card-body:#3F3B36;
+  --radius:14px;
+  --wrap:1080px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink);
+  color:var(--body);
+  font-family:'Cairo','Lato',system-ui,sans-serif;
+  font-size:1rem;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+html[lang="en"] body{
+  font-family:'Lato','Cairo',system-ui,sans-serif;
+  line-height:1.65;
+}
+img{max-width:100%}
+a{color:inherit}
+
+h1,h2,h3{font-weight:700;letter-spacing:0;line-height:1.35}
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3{letter-spacing:-.01em;line-height:1.15}
+
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 22px}
+
+.eyebrow{
+  font-family:'Lato',sans-serif;font-size:.72rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gold);font-weight:700;
+}
+html[lang="ar"] .eyebrow{
+  font-family:'Cairo',sans-serif;font-size:.82rem;letter-spacing:0;
+  text-transform:none;font-weight:600;
+}
+
+/* ---------- header ---------- */
+header.site{
+  position:sticky;top:0;z-index:20;
+  background:rgba(9,24,39,.92);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--gold-faint);
+}
+header.site .wrap{
+  display:flex;align-items:center;gap:14px;
+  padding-top:10px;padding-bottom:10px;
+}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--cream);min-width:0}
+.brand img{width:38px;height:auto;display:block;flex:none}
+.brand b{display:block;font-size:1rem;font-weight:700;line-height:1.25;white-space:nowrap}
+html[lang="en"] .brand b{font-family:'Lato';font-weight:900}
+.brand small{display:block;font-size:.68rem;color:var(--muted);font-weight:400;line-height:1.35;white-space:nowrap}
+nav.top{display:none;margin-inline-start:auto;gap:22px}
+nav.top a{color:var(--body);text-decoration:none;font-weight:600;font-size:.92rem;transition:color .2s}
+nav.top a:hover{color:var(--gold)}
+.lang{
+  margin-inline-start:auto;
+  font-family:'Lato',sans-serif;font-size:.72rem;letter-spacing:.1em;
+  border:1px solid var(--gold-line);color:var(--gold);padding:6px 12px;
+  border-radius:999px;text-decoration:none;line-height:1.4;white-space:nowrap;
+}
+html[lang="en"] .lang{font-family:'Cairo';letter-spacing:0;font-size:.85rem}
+.lang:hover{border-color:var(--gold);color:#E7C68F}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  text-decoration:none;font-weight:700;font-size:.98rem;line-height:1.3;
+  padding:12px 24px;border-radius:999px;border:2px solid transparent;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.btn.gold{background:var(--gold);color:#0F2438;border-color:var(--gold)}
+.btn.gold:hover{background:#DCB981;border-color:#DCB981}
+.btn.ghost{border-color:var(--gold-line);color:var(--cream)}
+.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--navy) 0%,#0F2C4A 70%);
+  padding:58px 0 54px;
+  border-bottom:1px solid var(--gold-faint);
+}
+.hero::after{
+  content:"";position:absolute;inset-inline-end:-140px;top:-140px;
+  width:380px;height:380px;border-radius:50%;
+  background:rgba(201,164,106,.07);pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{
+  font-size:clamp(1.9rem,7vw,2.9rem);
+  color:var(--cream);margin:14px 0 16px;max-width:20ch;
+}
+html[lang="en"] .hero h1{font-family:'Lato';font-weight:900;max-width:16ch}
+.hero .lede{font-size:1.05rem;color:#F0F6FA;max-width:58ch;line-height:1.9}
+html[lang="en"] .hero .lede{line-height:1.65;color:#EDF3F8}
+.hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .meta{
+  margin-top:22px;font-size:.9rem;color:var(--muted);line-height:1.9;
+}
+
+.hero .meta .dot{color:var(--gold);margin:0 8px}
+
+/* ---------- section shell ---------- */
+section.block{padding:56px 0}
+section.block.tint{background:var(--navy-2);border-top:1px solid var(--gold-faint);border-bottom:1px solid var(--gold-faint)}
+.section-head{max-width:60ch;margin-bottom:34px}
+.section-head h2{font-size:clamp(1.6rem,4.6vw,2.1rem);color:var(--cream);margin:10px 0 12px}
+.section-head p{color:var(--muted);font-size:1rem}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1fr;gap:30px;align-items:center}
+.about .badge{
+  display:inline-block;background:var(--gold);color:#0F2438;font-weight:800;
+  font-size:.7rem;letter-spacing:.1em;padding:6px 14px;border-radius:999px;
+}
+html[lang="ar"] .about .badge{letter-spacing:0;font-size:.78rem}
+.about h2{font-size:clamp(1.6rem,4.6vw,2.1rem);color:var(--cream);margin:16px 0 6px}
+.about .alt-lang{
+  font-family:'Lato',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:.04em;
+  color:var(--gold);margin-bottom:16px;
+}
+html[lang="ar"] .about .alt-lang{font-family:'Lato';font-size:.88rem}
+html[lang="en"] .about .alt-lang{font-family:'Cairo';font-size:1.05rem;letter-spacing:0}
+.about p{color:var(--body);max-width:58ch}
+.about ul{list-style:none;margin:20px 0 24px;max-width:58ch}
+.about ul li{
+  position:relative;padding:10px 30px 10px 0;border-bottom:1px solid rgba(201,164,106,.14);
+  color:var(--cream);font-weight:600;font-size:.98rem;
+}
+html[lang="en"] .about ul li{padding:10px 0 10px 30px}
+.about ul li::before{
+  content:"";position:absolute;inset-inline-start:4px;top:18px;
+  width:9px;height:9px;border-radius:50%;background:var(--gold);
+}
+html[lang="en"] .about ul li::before{inset-inline-start:4px}
+html[lang="ar"] .about ul li::before{inset-inline-start:auto;inset-inline-end:4px}
+
+/* the seal: the clinic's cover card */
+.seal{
+  background:var(--cream);border:1px solid rgba(156,122,82,.5);border-radius:var(--radius);
+  padding:34px 26px;text-align:center;max-width:320px;margin:0 auto;
+}
+.seal img{width:96px;height:auto;display:block;margin:0 auto 18px}
+.seal .n1{font-family:'Lato',sans-serif;font-weight:900;font-size:1.15rem;color:var(--navy);letter-spacing:.02em}
+.seal .n2{font-family:'Cairo',sans-serif;font-weight:700;font-size:1.05rem;color:var(--navy);margin-top:6px}
+.seal .rule{width:56px;height:1px;background:var(--gold-2);margin:16px auto}
+.seal .n3{font-size:.82rem;color:#5B6673;line-height:1.8}
+
+/* ---------- service cards ---------- */
+.cards{display:grid;grid-template-columns:1fr;gap:20px}
+.card{
+  background:var(--cream);border:1px solid rgba(156,122,82,.42);
+  border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;
+  scroll-margin-top:80px;
+}
+.card .shot{aspect-ratio:4/3;overflow:hidden;background:#E6DED0}
+.card .shot img{width:100%;height:100%;object-fit:cover;display:block}
+.card .body{padding:20px 20px 24px}
+.card .num{
+  font-family:'Lato',sans-serif;font-size:.68rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gold-2);font-weight:700;
+}
+html[lang="ar"] .card .num{font-family:'Cairo';letter-spacing:0;font-size:.78rem}
+.card h3{font-size:1.15rem;color:var(--card-ink);margin:6px 0 0;line-height:1.4}
+html[lang="en"] .card h3{font-family:'Lato';font-weight:900}
+.card .alt-lang{
+  font-family:'Cairo',sans-serif;font-size:.92rem;font-weight:600;color:var(--gold-2);
+  margin-top:4px;line-height:1.6;
+}
+html[lang="ar"] .card .alt-lang{font-family:'Lato';font-size:.82rem;letter-spacing:.03em}
+.card p.txt{color:var(--card-body);font-size:.94rem;line-height:1.85;margin-top:12px}
+html[lang="en"] .card p.txt{line-height:1.6}
+
+/* ---------- video ---------- */
+.video-box{max-width:860px;margin:0 auto}
+.video-box video{display:block;width:100%;aspect-ratio:16/9;background:#06111E;border-radius:var(--radius);border:1px solid rgba(156,122,82,.42)}
+.video-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:12px}
+
+/* ---------- contact band ---------- */
+.band{text-align:center}
+.band h2{font-size:clamp(1.6rem,4.6vw,2.1rem);color:var(--cream);margin-bottom:10px}
+.band p.lead{color:var(--muted);margin-bottom:24px}
+.band .links{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.band .details{margin-top:26px;color:var(--body);font-size:.95rem;line-height:2}
+.band .details b{color:var(--gold);font-weight:600}
+.band .details a{color:var(--cream);text-decoration:none;border-bottom:1px solid var(--gold-line)}
+
+/* ---------- footer ---------- */
+footer.site{
+  border-top:1px solid var(--gold-faint);
+  padding:26px 0 30px;text-align:center;color:var(--muted);font-size:.82rem;line-height:1.9;
+}
+footer.site a{color:var(--body);text-decoration:none;border-bottom:1px solid var(--gold-faint)}
+footer.site a:hover{color:var(--gold)}
+
+/* ---------- wider ---------- */
+@media (min-width:620px){
+  .cards{grid-template-columns:1fr 1fr}
+  .hero .meta span{white-space:nowrap}
+  .hero .meta br{display:none}
+  .hero .meta span+span::before{content:" · ";color:var(--gold)}
+}
+@media (min-width:820px){
+  .wrap{padding:0 24px}
+  header.site .wrap{padding-top:12px;padding-bottom:12px}
+  .brand img{width:44px}
+  .brand b{font-size:1.1rem}
+  nav.top{display:flex}
+  .lang{margin-inline-start:0}
+  .hero{padding:84px 0 88px}
+  .hero .lede{font-size:1.15rem}
+  section.block{padding:72px 0}
+  .about{grid-template-columns:1fr 320px;gap:52px}
+  .seal{max-width:320px}
+  .card .body{padding:24px 26px 28px}
+  .card h3{font-size:1.2rem}
+}
+@media (min-width:1080px){
+  .cards{gap:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
