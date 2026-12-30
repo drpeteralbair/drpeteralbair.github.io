@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>عيادة د. بيتر البير — قائمة النظافة والتعقيم</title>
+<meta name="theme-color" content="#0B1D33">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="قائمة العيادة">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="icon" href="icon.svg">
+<style>
+:root{
+  --ink:#0B1D33; --ink-2:#091827; --navy:#17395C; --navy-2:#122F4F;
+  --gold:#C9A46A; --gold-2:#9C7A52;
+  --gold-line:rgba(201,164,106,.42); --gold-faint:rgba(201,164,106,.18);
+  --cream:#F8F4EC; --cream-2:#EFE8DA; --body:#E7DFD1;
+  --muted:rgba(231,223,209,.66); --ok:#5FA57A; --warn:#D9A441; --bad:#C96A5E;
+  --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--ink); color:var(--body);
+  font-family:'Cairo','Segoe UI',Tahoma,Arial,sans-serif;
+  font-size:16px; line-height:1.6; min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.hide{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px}
+h1,h2,h3{line-height:1.35;font-weight:700}
+
+/* header */
+header.top{
+  position:sticky;top:0;z-index:30;background:rgba(9,24,39,.96);
+  border-bottom:1px solid var(--gold-faint);
+  padding-top:env(safe-area-inset-top);
+}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding:10px 16px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.brand img{width:30px;height:30px;flex:none}
+.brand b{display:block;font-size:.95rem;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:.7rem;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{
+  width:40px;height:40px;border-radius:12px;border:1px solid var(--gold-faint);
+  display:grid;place-items:center;color:var(--gold);flex:none;
+}
+.iconbtn:active{background:var(--gold-faint)}
+.iconbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* cards */
+.card{
+  background:linear-gradient(180deg,rgba(23,57,92,.55),rgba(18,47,79,.35));
+  border:1px solid var(--gold-faint);border-radius:var(--radius);padding:16px;
+}
+.eyebrow{font-size:.72rem;letter-spacing:.06em;color:var(--gold);font-weight:700}
+.muted{color:var(--muted)}
+.small{font-size:.82rem}
+.center{text-align:center}
+.row{display:flex;align-items:center;gap:10px}
+.spread{display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+/* big score */
+.score{display:flex;align-items:flex-end;gap:14px}
+.score .n{font-size:2.6rem;font-weight:700;color:var(--cream);line-height:1;font-variant-numeric:tabular-nums}
+.score .u{font-size:.8rem;color:var(--muted);padding-bottom:6px}
+
+/* progress bar */
+.bar{height:7px;border-radius:99px;background:rgba(231,223,209,.13);overflow:hidden;display:flex;justify-content:flex-start}
+.bar > i{display:block;height:100%;flex:0 0 auto;background:linear-gradient(90deg,var(--gold-2),var(--gold));border-radius:99px;transition:width .3s}
+
+/* area list */
+.areas{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.area{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:right;
+  background:rgba(23,57,92,.42);border:1px solid var(--gold-faint);
+  border-radius:var(--radius);padding:14px 14px;min-height:64px;
+}
+.area:active{background:rgba(23,57,92,.7)}
+.area.done{border-color:var(--gold-line);background:rgba(201,164,106,.09)}
+.area .t{flex:1;min-width:0}
+.area .t b{display:block;font-size:1rem;color:var(--cream);font-weight:600}
+.area .t span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px}
+.area .p{font-size:.85rem;color:var(--gold);font-variant-numeric:tabular-nums;flex:none}
+.ring{width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;
+  border:2px solid var(--gold-faint);font-size:.72rem;color:var(--gold)}
+.ring.full{background:var(--gold);border-color:var(--gold);color:var(--ink);font-weight:700}
+
+/* item rows */
+.items{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.item{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:right;
+  background:rgba(23,57,92,.34);border:1px solid rgba(201,164,106,.12);
+  border-radius:12px;padding:13px 13px;min-height:58px;
+}
+.item:active{background:rgba(23,57,92,.62)}
+.item.on{border-color:rgba(95,165,122,.55);background:rgba(95,165,122,.12)}
+.item.blocked{border-color:rgba(217,164,65,.55);background:rgba(217,164,65,.1)}
+.tick{
+  width:24px;height:24px;border-radius:50%;border:1.8px solid var(--gold-faint);
+  flex:none;margin-top:2px;display:grid;place-items:center;
+}
+.item.on .tick{background:var(--ok);border-color:var(--ok)}
+.item.blocked .tick{border-color:var(--warn)}
+.tick svg{width:14px;height:14px;stroke:var(--ink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.item .tx{flex:1;min-width:0;font-size:.95rem;color:var(--body)}
+.item.on .tx{color:rgba(231,223,209,.72)}
+.item .tx i{display:block;font-style:normal;font-size:.76rem;color:var(--muted);margin-top:3px}
+.thumb{width:42px;height:42px;border-radius:9px;object-fit:cover;flex:none;border:1px solid var(--gold-faint)}
+
+/* buttons */
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;min-height:54px;border-radius:13px;font-weight:700;font-size:1rem;
+  background:var(--gold);color:#20180D;border:1px solid var(--gold);
+}
+.btn:active{transform:translateY(1px)}
+.btn svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-line)}
+.btn.soft{background:rgba(201,164,106,.14);color:var(--cream);border:1px solid var(--gold-faint)}
+.btn.sm{min-height:44px;font-size:.9rem;width:auto;padding:0 16px}
+.btn:disabled{opacity:.45}
+.btnrow{display:flex;gap:10px;margin-top:12px}
+.btnrow .btn{flex:1}
+
+/* sheet */
+.sheetwrap{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;background:rgba(4,10,18,.66)}
+.sheet{
+  width:100%;max-width:560px;margin:0 auto;background:#0E2338;
+  border-top-left-radius:20px;border-top-right-radius:20px;
+  border-top:1px solid var(--gold-line);padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+  max-height:92vh;overflow:auto;
+}
+.sheet h3{font-size:1.05rem;color:var(--cream);margin-bottom:6px}
+.sheet p{font-size:.9rem;color:var(--muted);margin-bottom:14px}
+.grab{width:44px;height:4px;border-radius:99px;background:rgba(231,223,209,.2);margin:0 auto 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{padding:10px 14px;border-radius:11px;border:1px solid var(--gold-faint);
+  background:rgba(23,57,92,.5);font-size:.88rem;color:var(--body)}
+.chip.on{border-color:var(--gold);background:rgba(201,164,106,.2);color:var(--cream)}
+
+/* login */
+.login{padding-top:26px}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
+.name{
+  background:rgba(23,57,92,.5);border:1px solid var(--gold-faint);border-radius:13px;
+  padding:16px 12px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.name b{font-size:.98rem;color:var(--cream);font-weight:600}
+.name small{font-size:.7rem;color:var(--muted)}
+.pinpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.key{height:58px;border-radius:13px;background:rgba(23,57,92,.55);border:1px solid var(--gold-faint);
+  font-size:1.35rem;color:var(--cream);font-weight:600;display:grid;place-items:center}
+.key:active{background:rgba(201,164,106,.22)}
+.dots{display:flex;gap:12px;justify-content:center;margin:18px 0 6px}
+.dot{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--gold-line)}
+.dot.on{background:var(--gold);border-color:var(--gold)}
+.err{color:var(--bad);font-size:.85rem;text-align:center;min-height:22px}
+
+/* supervisor */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stat{background:rgba(23,57,92,.42);border:1px solid var(--gold-faint);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:1.5rem;color:var(--cream);line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:.74rem;color:var(--muted)}
+.person{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid rgba(201,164,106,.1)}
+.person:last-child{border-bottom:0}
+.person .nm{flex:1;min-width:0;font-size:.92rem}
+.person .pts{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700}
+.mini{height:5px;border-radius:99px;background:rgba(231,223,209,.12);overflow:hidden;margin-top:6px;display:flex;justify-content:flex-start}
+.mini > i{display:block;height:100%;flex:0 0 auto;background:var(--gold)}
+table.week{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+table.week th,table.week td{padding:7px 4px;text-align:center;border-bottom:1px solid rgba(201,164,106,.1);font-variant-numeric:tabular-nums}
+table.week th{color:var(--gold);font-weight:600;font-size:.72rem}
+table.week td:first-child,table.week th:first-child{text-align:right}
+.blank{color:var(--muted);font-size:.85rem;padding:10px 0}
+
+/* misc */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:80;
+  background:var(--cream);color:#20180D;padding:11px 18px;border-radius:12px;font-size:.88rem;font-weight:600;
+  box-shadow:0 8px 24px rgba(0,0,0,.4);max-width:88vw;text-align:center}
+.dotlive{width:8px;height:8px;border-radius:50%;background:var(--ok);display:inline-block;margin-inline-end:6px}
+.dotoff{background:var(--warn)}
+input[type=text],input[type=password],input[type=number],select{
+  width:100%;min-height:50px;border-radius:12px;background:rgba(9,24,39,.7);
+  border:1px solid var(--gold-faint);padding:0 14px;color:var(--cream);
+}
+label.f{display:block;font-size:.8rem;color:var(--muted);margin:12px 0 6px}
+.footer{text-align:center;color:rgba(231,223,209,.34);font-size:.7rem;padding:22px 0 28px}
+@media print{
+  body{background:#fff;color:#000}
+  header.top,.iconbtn,.btn,.btnrow,.footer{display:none!important}
+  .card,.area,.item{border-color:#999;background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<input id="camera" type="file" accept="image/*" capture="environment" class="hide">
+<div id="toast" class="hide"></div>
+<script>
+/* ============================================================
+   عيادة د. بيتر البير — قائمة النظافة والتعقيم اليومية
+   Single file app. No network needed. Data stays on this device.
+   ============================================================ */
+
+const CLINICS = {
+  albair: {
+    id: 'albair',
+    name: 'عيادة د. بيتر البير',
+    sub: 'قائمة النظافة والتعقيم اليومية'
+  }
+};
+const CLINIC_KEY = 'albair.clinic';
+let CLINIC_ID = (function () { try { return localStorage.getItem(CLINIC_KEY) || 'albair'; } catch (e) { return 'albair'; } })();
+if (!CLINICS[CLINIC_ID]) CLINIC_ID = 'albair';
+let CLINIC = CLINICS[CLINIC_ID];
+function switchClinic (id) {
+  try { localStorage.setItem(CLINIC_KEY, id); } catch (e) {}
+  location.reload();
+}
+
+/* ---------- areas & items ---------- */
+/* ---------- chairs ---------- */
+const CHAIRS = [
+  { id: 'c1', name: 'كرسي ١' },
+  { id: 'c2', name: 'كرسي ٢' }
+];
+
+const AREAS = [
+  {
+    id: 'open', scope: 'chair', name: 'الكرسي — قبل المريض', short: 'فتح',
+    items: [
+      { id: 'o1', t: 'الوحدة على وضع التخزين، والكرسي مرفوع، والريوستات على فوطة نظيفة' },
+      { id: 'o2', t: 'غسل الإيدين ١٥ ثانية', h: 'بعد خلع الساعة والخواتم' },
+      { id: 'o3', t: 'مياه الحافظة والشفاطة', h: 'المنسوب كويس، وقرص المعالجة لو ناقص، والشفاطة مفتوحة' },
+      { id: 'o4', t: 'المسحة الأولى: إزالة الأوساخ', h: 'الذراع والهوزات والحنفية والإضاءة والترابيزة' },
+      { id: 'o5', t: 'المسحة التانية: تطهير', h: 'بعد ما تغيّر الجوانتي وتدلك إيديك' },
+      { id: 'o6', t: 'البارير كامل بإيد نضيفة بدون جوانتي', h: 'شنطتين، غطا الإضاءة، ٤ سليفات، فيلم، شريط، الكيس الأحمر' }
+    ]
+  },
+  {
+    id: 'close', scope: 'chair', name: 'الكرسي — بعد المريض', short: 'تقفيل',
+    items: [
+      { id: 'c1', t: 'البارير اتشال وهو لابس جوانتي', h: 'من الإضاءة، للكرسي، للهوزات، للعربة — وفي الكيس الأحمر على طول' },
+      { id: 'c2', t: 'الكيس الأحمر اتقفل من غير ما يتلمس بإيد نضيفة' },
+      { id: 'c3', t: 'الجوانتي اتقلب واتشال، وبعدها دلكة كحول', h: 'الجوانتي التاني بيتشال فوق الأول، والاتنين جوه بعض' },
+      { id: 'c4', t: 'السطح اللي تحت البارير اتفحص', h: 'متلوث: ينضف ويتطهر. نضيف: بارير جديد بس' },
+      { id: 'c5', t: 'الكونترا والهاند بيس اتفكّوا من الهوز' },
+      { id: 'c6', t: 'آخر اليوم: مسحة تنظيف وتطهير لكل الأسطح' }
+    ]
+  },
+  {
+    id: 'floor', scope: 'shared', name: 'الأرضية', short: 'أرضية',
+    items: [
+      { id: 'f1', t: 'مفيش أي حاجة على الأرض', h: 'كراتين، شنط، كابلات، أدوات' },
+      { id: 'f2', t: 'مفيش دم أو سوائل أو بقايا مرئية', h: 'لو حصل انسكاب: يتشال بمادة ماصة ويتطهر بمحلول كلور' },
+      { id: 'f3', t: 'الأرضية اتمسحت آخر اليوم بمطهر' },
+      { id: 'f4', t: 'سطل المخلفات مقفول ومش مليان زيادة' }
+    ]
+  },
+  {
+    id: 'counter', scope: 'chair', name: 'الكونتر', short: 'كونتر',
+    items: [
+      { id: 'k1', t: 'الكونتر فاضي من أي حاجة مش لازمة للشغل', h: 'ومفيش صناديق أو مخزون عليه' },
+      { id: 'k2', t: 'اتمسح مرتين: تنظيف الأول وبعدها تطهير' },
+      { id: 'k3', t: 'المحاليل والأدوية مقفولة وفي مكانها' }
+    ]
+  },
+  {
+    id: 'contra', scope: 'chair', name: 'الكونترا والترابيزة الجانبية', short: 'كونترا',
+    items: [
+      { id: 'n1', t: 'الكونترا اتفكّت من الهوز' },
+      { id: 'n2', t: 'الكونترا اتنضفت واتحطت في كيس للتعقيم' },
+      { id: 'n3', t: 'الترابيزة الجانبية فاضية وممسوحة' },
+      { id: 'n4', t: 'الهاند بيس اتنضف واتزيّت حسب تعليمات الشركة' }
+    ]
+  },
+  {
+    id: 'xray', scope: 'chair', name: 'ماكينة الأشعة', short: 'أشعة',
+    items: [
+      { id: 'x1', t: 'رأس الماكينة والذراع ولوحة التحكم اتمسحوا أو اتغطوا' },
+      { id: 'x2', t: 'السنسور والسلك مغطيين ببارير سليم', h: 'البارير بيتقطع، فاتفحص قبل كل مريض' },
+      { id: 'x3', t: 'البارير اتشال بعد المريض قبل ما حد يلمس الماكينة' }
+    ]
+  },
+  {
+    id: 'ster', scope: 'shared', name: 'غرفة التعقيم', short: 'تعقيم',
+    items: [
+      { id: 's1', t: 'الأدوات الملوثة في علبة مغطاة، ومفيش أدوات مكشوفة على الرخامة' },
+      { id: 's2', t: 'التنظيف والتجفيف والفحص', h: 'فرش أو ألتراسونيك بمنظف، والمفصلات مفتوحة' },
+      { id: 's3', t: 'التغليف: كيس لكل أداة، تاريخ ومؤشر كيميائي، ومش محشو' },
+      { id: 's4', t: 'الفرن اتحمّل صح والدورة اتسجلت', h: 'مش زيادة، البرنامج مناسب للمادة، والتاريخ والرقم والحرارة والاسم' },
+      { id: 's5', t: 'المؤشر الكيميائي اتفحص بعد الدورة', h: 'لو اللون مش صح، الحمل مايتستعملش' },
+      { id: 's6', t: 'اختبار السبور اتعمل واتسجل', h: 'مرة كل أسبوع', freq: 'weekly' },
+      { id: 's7', t: 'التخزين: ناشف، الكيس سليم، في دولاب مقفول بعيد عن الملوث' },
+      { id: 's8', t: 'صندوق الحاد مش أكتر من ٣/٤ ومقفول' }
+    ]
+  }
+];
+
+const BLOCK_REASONS = ['مفيش مستلزمات', 'مفيش وقت', 'الجهاز مش شغال', 'مش لاقي الحاجة', 'حاجة تانية'];
+
+/* ---------- seed staff ---------- */
+function seedStaff () {
+  return [
+    { id: 'a1', name: 'مارينا', role: 'assistant', pin: '1234', active: true },
+    { id: 'a2', name: 'فيفيان', role: 'assistant', pin: '1234', active: true },
+    { id: 'a3', name: 'مساعد ٣', role: 'assistant', pin: '1234', active: false },
+    { id: 'p1', name: 'د. بيتر', role: 'supervisor', pin: '1234', active: true },
+    { id: 'p2', name: 'د. فيرونيا', role: 'supervisor', pin: '1234', active: true },
+    { id: 'anon', name: 'مشرف مجهول', role: 'anon', pin: '1234', active: true }
+  ];
+}
+
+/* ---------- tiny db ---------- */
+const DB_NAME = (new URLSearchParams(location.search).get('demo') ? 'demo_' : 'ic_') + CLINIC_ID;
+let db = null;
+function openDB () {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(DB_NAME, 1);
+    r.onupgradeneeded = e => {
+      const d = e.target.result;
+      if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+      if (!d.objectStoreNames.contains('checks')) d.createObjectStore('checks');
+      if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos');
+    };
+    r.onsuccess = e => { db = e.target.result; res(db); };
+    r.onerror = () => rej(r.error);
+  });
+}
+function tx (store, mode) { return db.transaction(store, mode).objectStore(store); }
+function dbGet (store, key) {
+  return new Promise((res, rej) => {
+    const q = tx(store, 'readonly').get(key);
+    q.onsuccess = () => res(q.result); q.onerror = () => rej(q.error);
+  });
+}
+function dbPut (store, val, key) {
+  return new Promise((res, rej) => {
+    const q = tx(store, 'readwrite').put(val, key);
+    q.onsuccess = () => res(true); q.onerror = () => rej(q.error);
+  });
+}
+function dbDel (store, key) {
+  return new Promise((res, rej) => {
+    const q = tx(store, 'readwrite').delete(key);
+    q.onsuccess = () => res(true); q.onerror = () => rej(q.error);
+  });
+}
+function dbAll (store) {
+  return new Promise((res, rej) => {
+    const q = tx(store, 'readonly').getAll();
+    q.onsuccess = () => res(q.result || []); q.onerror = () => rej(q.error);
+  });
+}
+
+/* ---------- dates ---------- */
+function dkey (d) {
+  const x = d || new Date();
+  const p = n => String(n).padStart(2, '0');
+  return x.getFullYear() + '-' + p(x.getMonth() + 1) + '-' + p(x.getDate());
+}
+function weekKey (d) {
+  const x = new Date(d || new Date());
+  const t = new Date(x.getFullYear(), x.getMonth(), x.getDate());
+  const day = (t.getDay() + 6) % 7;
+  t.setDate(t.getDate() - day);
+  return dkey(t);
+}
+function addDays (str, n) {
+  const [y, m, d] = str.split('-').map(Number);
+  const x = new Date(y, m - 1, d + n);
+  return dkey(x);
+}
+function dayLabel (str) {
+  const [y, m, d] = str.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  const months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+  return days[dt.getDay()] + ' ' + d + ' ' + months[m - 1];
+}
+function nowTime () {
+  const x = new Date();
+  return String(x.getHours()).padStart(2, '0') + ':' + String(x.getMinutes()).padStart(2, '0');
+}
+
+/* ---------- state ---------- */
+const S = {
+  staff: [], config: null, session: null, chair: 'c1',
+  checks: {},          // key: date|chair|area|item  -> {status, ts, staffId, photoId, reason}
+  photos: {},          // photoId -> {blob, ts}
+  view: 'boot', areaId: null, day: null, lastPhoto: null, blockedItem: null, pinBuf: '', loginStaff: null
+};
+function chairOf (areaId) {
+  const a = AREAS.find(x => x.id === areaId);
+  return (a && a.scope === 'shared') ? 'shared' : S.chair;
+}
+function ckey (date, area, item) { return date + '|' + chairOf(area) + '|' + area + '|' + item; }
+function itemStateAt (date, chair, areaId, itemId) { return S.checks[date + '|' + chair + '|' + areaId + '|' + itemId] || null; }
+function itemState (date, areaId, itemId) { return S.checks[ckey(date, areaId, itemId)] || null; }
+function isDone (c) { return !!c && c.status === 'done' && !!c.photoId; }
+function setChair (id) { S.chair = id; render(); }
+
+function saveSession () {
+  try {
+    if (S.session) localStorage.setItem('albair.session', JSON.stringify(S.session));
+    else localStorage.removeItem('albair.session');
+  } catch (e) {}
+}
+function loadSession () {
+  try { return JSON.parse(localStorage.getItem('albair.session') || 'null'); } catch (e) { return null; }
+}
+function me () { return S.staff.find(s => s.id === (S.session && S.session.staffId)) || null; }
+function isSup () { const u = me(); return u && (u.role === 'supervisor' || u.role === 'anon'); }
+</script>
+<script>
+/* ---------- points ---------- */
+function areaItems (a, date) {
+  return a.items.filter(it => it.freq !== 'weekly' || weekKey(date) === weekKey());
+}
+function dayStats (date) {
+  let done = 0, total = 0, pts = 0, areasDone = 0, areasTotal = 0;
+  const chairAreas = AREAS.filter(a => a.scope === 'chair');
+  const sharedAreas = AREAS.filter(a => a.scope === 'shared');
+  CHAIRS.forEach(ch => {
+    chairAreas.forEach(a => {
+      const items = a.items.filter(it => it.freq !== 'weekly');
+      let ad = 0; areasTotal++;
+      items.forEach(it => {
+        total++;
+        const c = itemStateAt(date, ch.id, a.id, it.id);
+        if (isDone(c)) { ad++; done++; pts += 1; }
+      });
+      if (items.length && ad === items.length) { areasDone++; pts += 2; }
+    });
+  });
+  sharedAreas.forEach(a => {
+    const items = a.items.filter(it => it.freq !== 'weekly');
+    let ad = 0; areasTotal++;
+    items.forEach(it => {
+      total++;
+      const c = itemStateAt(date, 'shared', a.id, it.id);
+      if (isDone(c)) { ad++; done++; pts += 1; }
+    });
+    if (items.length && ad === items.length) { areasDone++; pts += 2; }
+  });
+  AREAS.forEach(a => a.items.filter(it => it.freq === 'weekly').forEach(it => {
+    const c = itemStateAt(date, 'shared', a.id, it.id);
+    if (isDone(c)) pts += 2;
+  }));
+  const full = total > 0 && done === total;
+  if (full) pts += 5;
+  return { done, total, pts, areasDone, areasTotal, full, pct: total ? Math.round(done / total * 100) : 0 };
+}
+function chairStats (date, chairId) {
+  let done = 0, total = 0, pts = 0;
+  AREAS.filter(a => a.scope === 'chair').forEach(a => {
+    a.items.filter(it => it.freq !== 'weekly').forEach(it => {
+      total++;
+      const c = itemStateAt(date, chairId, a.id, it.id);
+      if (isDone(c)) { done++; pts++; }
+    });
+  });
+  return { done, total, pts, pct: total ? Math.round(done / total * 100) : 0 };
+}
+function staffPoints (staffId, date) {
+  let pts = 0, done = 0;
+  Object.keys(S.checks).forEach(k => {
+    const [d, areaId, itemId] = k.split('|');
+    if (d !== date) return;
+    const c = S.checks[k];
+    if (c.staffId !== staffId || !isDone(c)) return;
+    done++; pts += 1;
+  });
+  return { pts, done };
+}
+function streak (endDate) {
+  let n = 0, d = endDate;
+  for (let i = 0; i < 400; i++) {
+    const st = dayStats(d);
+    if (st.full) { n++; d = addDays(d, -1); } else break;
+  }
+  return n;
+}
+
+/* ---------- ui helpers ---------- */
+function esc (s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function toast (msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.remove('hide');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => el.classList.add('hide'), 2200);
+}
+const IC = {
+  back: '<svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+  out: '<svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>',
+  gear: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>',
+  cam: '<svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>',
+  user: '<svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
+};
+
+function header (title, sub, opts) {
+  opts = opts || {};
+  return `<header class="top"><div class="wrap">
+    ${opts.back ? `<button class="iconbtn" onclick="go('${opts.back}')">${IC.back}</button>` : `<div class="brand"><div><b>${esc(CLINIC.name)}</b><small>${esc(sub || CLINIC.sub)}</small></div></div>`}
+    ${opts.back ? `<div class="brand"><div><b>${esc(title || '')}</b><small>${esc(sub || '')}</small></div></div>` : ''}
+    ${opts.gear ? `<button class="iconbtn" onclick="go('settings')">${IC.gear}</button>` : ''}
+    ${S.session ? `<button class="iconbtn" onclick="logout()" title="خروج">${IC.out}</button>` : ''}
+  </div></header>`;
+}
+
+/* ---------- screens ---------- */
+function render () {
+  const app = document.getElementById('app');
+  if (S.view === 'login') app.innerHTML = viewLogin();
+  else if (S.view === 'pin') app.innerHTML = viewPin();
+  else if (S.view === 'home') app.innerHTML = viewHome();
+  else if (S.view === 'area') app.innerHTML = viewArea();
+  else if (S.view === 'sup') app.innerHTML = viewSup();
+  else if (S.view === 'staff') app.innerHTML = viewStaff();
+  else if (S.view === 'settings') app.innerHTML = viewSettings();
+  else if (S.view === 'blocked') app.innerHTML = viewBlocked();
+  else app.innerHTML = viewLogin();
+  window.scrollTo(0, 0);
+}
+
+function go (v, arg) {
+  S.view = v; if (v === 'area') S.areaId = arg;
+  render();
+}
+
+function viewLogin () {
+  const list = S.staff.filter(s => s.active);
+  return `${header('', '', {})}
+  <div class="wrap login">
+    <div class="center" style="margin:10px 0 4px">
+      <img src="icon.svg" alt="" style="width:64px;height:64px;margin:0 auto 12px;display:block">
+      <h2 style="color:var(--cream);font-size:1.25rem">${esc(CLINIC.name)}</h2>
+      <p class="muted small" style="margin-top:4px">${esc(dayLabel(dkey()))} · ${nowTime()}</p>
+    </div>
+    ${Object.keys(CLINICS).length > 1 ? `<div class="chips" style="justify-content:center">${Object.values(CLINICS).map(c => `<button class="chip ${c.id === CLINIC_ID ? 'on' : ''}" onclick="switchClinic('${c.id}')">${esc(c.name)}</button>`).join('')}</div>` : ''}
+    <p class="eyebrow center" style="margin-top:18px">اختار اسمك</p>
+    <div class="names">
+      ${list.map(s => `<button class="name" onclick="pickStaff('${s.id}')">
+        <b>${esc(s.name)}</b>
+        <small>${s.role === 'assistant' ? 'مساعد' : s.role === 'anon' ? 'مشرف' : 'مشرف'}</small>
+      </button>`).join('')}
+    </div>
+    <p class="footer">كل البيانات محفوظة على الجهاز ده. مفيش نت مطلوب.</p>
+  </div>`;
+}
+
+function pickStaff (id) {
+  S.loginStaff = id; S.pinBuf = ''; S.view = 'pin'; render();
+}
+function viewPin () {
+  const s = S.staff.find(x => x.id === S.loginStaff) || { name: '' };
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
+  return `${header('', '', { back: 'login' })}
+  <div class="wrap login">
+    <p class="eyebrow center">${esc(s.name)}</p>
+    <h2 class="center" style="color:var(--cream);font-size:1.05rem;margin-top:6px">ادخل الرقم السري</h2>
+    <div class="dots">${[0, 1, 2, 3].map(i => `<span class="dot ${S.pinBuf.length > i ? 'on' : ''}"></span>`).join('')}</div>
+    <p class="err" id="pinerr"></p>
+    <div class="pinpad">
+      ${keys.map(k => k === '' ? '<span></span>' : `<button class="key" onclick="pinKey('${k}')">${k}</button>`).join('')}
+    </div>
+  </div>`;
+}
+function pinKey (k) {
+  if (k === '⌫') { S.pinBuf = S.pinBuf.slice(0, -1); }
+  else if (S.pinBuf.length < 4) { S.pinBuf += k; }
+  const dots = document.querySelectorAll('.dot');
+  dots.forEach((d, i) => d.classList.toggle('on', S.pinBuf.length > i));
+  if (S.pinBuf.length === 4) {
+    const s = S.staff.find(x => x.id === S.loginStaff);
+    if (s && s.pin === S.pinBuf) {
+      S.session = { staffId: s.id, ts: Date.now() }; saveSession();
+      S.pinBuf = ''; S.view = (s.role === 'assistant') ? 'home' : 'sup'; render();
+    } else {
+      document.getElementById('pinerr').textContent = 'الرقم غلط، جرّب تاني';
+      S.pinBuf = ''; dots.forEach(d => d.classList.remove('on'));
+    }
+  }
+}
+function logout () {
+  S.session = null; saveSession(); S.view = 'login'; S.areaId = null; render();
+}
+
+function viewHome () {
+  const u = me(); const d = dkey(); const st = dayStats(d); const sk = streak(d);
+  const mine = staffPoints(u.id, d);
+  return `${header('', '', {})}
+  <div class="wrap" style="padding-top:14px">
+    <div class="card">
+      <div class="spread">
+        <div>
+          <p class="eyebrow">أهلاً ${esc(u.name)}</p>
+          <div class="score" style="margin-top:8px"><span class="n">${st.pts}</span><span class="u">نقطة النهاردة</span></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.5rem;font-weight:700;color:var(--gold)">${sk}</div>
+          <div class="small muted">يوم ورا يوم</div>
+        </div>
+      </div>
+      <div style="margin-top:14px">
+        <div class="spread small muted" style="margin-bottom:6px">
+          <span>خلصت ${st.done} من ${st.total}</span><span>${st.pct}%</span>
+        </div>
+        <div class="bar"><i style="width:${st.pct}%"></i></div>
+      </div>
+      <p class="small muted" style="margin-top:10px">نقطك انت: <b style="color:var(--gold)">${mine.pts}</b> · ${mine.done} بند</p>
+    </div>
+
+    <p class="eyebrow" style="margin:18px 0 2px">المهام</p>
+    <div class="chips" style="margin:6px 0 10px">
+      ${CHAIRS.map(c => `<button class="chip ${S.chair === c.id ? 'on' : ''}" onclick="setChair('${c.id}')">${esc(c.name)}</button>`).join('')}
+    </div>
+    <div class="areas">
+      ${AREAS.map(a => {
+        const items = a.items.filter(it => it.freq !== 'weekly');
+        const done = items.filter(it => isDone(itemState(d, a.id, it.id))).length;
+        const blk = a.items.filter(it => { const c = itemState(d, a.id, it.id); return c && c.status === 'blocked'; }).length;
+        const full = done === items.length;
+        return `<button class="area ${full ? 'done' : ''}" onclick="go('area','${a.id}')">
+          <span class="ring ${full ? 'full' : ''}">${full ? '✓' : done}</span>
+          <span class="t"><b>${esc(a.name)}</b><span>${blk ? blk + ' متعطل' : ''}${a.scope === 'shared' ? (blk ? ' · ' : '') + 'مشترك' : ''}${!blk && a.scope !== 'shared' ? (done === items.length ? 'خلص' : 'ناقص ' + (items.length - done)) : ''}</span></span>
+          <span class="p">${done}/${items.length}</span>
+        </button>`;
+      }).join('')}
+    </div>
+    <p class="footer"><span class="dotlive ${navigator.onLine ? '' : 'dotoff'}"></span>${navigator.onLine ? 'متصل' : 'من غير نت'} · البيانات على الجهاز</p>
+  </div>`;
+}
+
+function viewArea () {
+  const a = AREAS.find(x => x.id === S.areaId); const d = dkey();
+  const items = a.items.filter(it => it.freq !== 'weekly');
+  const done = items.filter(it => isDone(itemState(d, a.id, it.id))).length;
+  const weekly = a.items.filter(it => it.freq === 'weekly');
+  const chairName = a.scope === 'shared' ? 'مشترك' : (CHAIRS.find(c => c.id === S.chair) || {}).name;
+  return `${header(a.name, chairName + ' · ' + done + '/' + items.length, { back: 'home' })}
+  <div class="wrap" style="padding-top:14px">
+    <div class="bar"><i style="width:${items.length ? Math.round(done / items.length * 100) : 0}%"></i></div>
+    <div class="items">
+      ${items.map(it => itemRow(d, a, it)).join('')}
+    </div>
+    ${weekly.length ? `<p class="eyebrow" style="margin:16px 0 2px">أسبوعي</p><div class="items">${weekly.map(it => itemRow(d, a, it)).join('')}</div>` : ''}
+    <p class="footer">كل بند لازم صورة. صورة واحدة تنفع لأكتر من بند في نفس المنطقة.</p>
+  </div>`;
+}
+function itemRow (d, a, it) {
+  const c = itemState(d, a.id, it.id);
+  const on = isDone(c), blk = c && c.status === 'blocked';
+  return `<button class="item ${on ? 'on' : ''} ${blk ? 'blocked' : ''}" onclick="openItem('${a.id}','${it.id}')">
+    <span class="tick">${on ? IC.check : ''}</span>
+    <span class="tx">${esc(it.t)}${it.h ? `<i>${esc(it.h)}</i>` : ''}${blk ? `<i style="color:var(--warn)">متعطل: ${esc(c.reason || '')}</i>` : ''}</span>
+    ${c && c.photoId && S.photos[c.photoId] ? `<img class="thumb" src="${S.photos[c.photoId].url}" alt="">` : ''}
+  </button>`;
+}
+</script>
+<script>
+/* ---------- item sheet ---------- */
+let sheetEl = null;
+function closeSheet () {
+  if (sheetEl) { sheetEl.remove(); sheetEl = null; }
+  S.blockedItem = null;
+}
+function openItem (areaId, itemId) {
+  const a = AREAS.find(x => x.id === areaId);
+  const it = a.items.find(x => x.id === itemId);
+  const d = dkey();
+  const c = itemState(d, areaId, itemId);
+  const canReuse = S.lastPhoto && S.lastPhoto.areaId === areaId && (Date.now() - S.lastPhoto.ts < 15 * 60 * 1000);
+  closeSheet();
+  sheetEl = document.createElement('div');
+  sheetEl.className = 'sheetwrap';
+  sheetEl.onclick = e => { if (e.target === sheetEl) closeSheet(); };
+  sheetEl.innerHTML = `<div class="sheet">
+    <div class="grab"></div>
+    <h3>${esc(it.t)}</h3>
+    ${it.h ? `<p>${esc(it.h)}</p>` : '<p></p>'}
+    ${c && c.photoId && S.photos[c.photoId] ? `<img src="${S.photos[c.photoId].url}" style="width:100%;max-height:240px;object-fit:cover;border-radius:12px;margin-bottom:14px;border:1px solid var(--gold-faint)" alt="">` : ''}
+    ${c ? `<p class="small" style="margin-bottom:12px;color:${c.status === 'done' ? 'var(--ok)' : 'var(--warn)'}">
+        ${c.status === 'done' ? 'تم' : 'متعطل'} الساعة ${esc(c.ts || '')}${c.reason ? ' — ' + esc(c.reason) : ''}</p>` : ''}
+    <button class="btn" onclick="shootPhoto('${areaId}','${itemId}')">${IC.cam} صوّر وتم</button>
+    ${canReuse ? `<div class="btnrow"><button class="btn soft" onclick="reusePhoto('${areaId}','${itemId}')">نفس الصورة الأخيرة</button></div>` : ''}
+    <div class="btnrow">
+      ${c ? `<button class="btn ghost" onclick="clearCheck('${areaId}','${itemId}')">شيل العلامة</button>` : ''}
+      <button class="btn ghost" onclick="askBlocked('${areaId}','${itemId}')">مش قادر</button>
+    </div>
+  </div>`;
+  document.body.appendChild(sheetEl);
+}
+
+function askBlocked (areaId, itemId) {
+  const a = AREAS.find(x => x.id === areaId);
+  const it = a.items.find(x => x.id === itemId);
+  closeSheet();
+  sheetEl = document.createElement('div');
+  sheetEl.className = 'sheetwrap';
+  sheetEl.onclick = e => { if (e.target === sheetEl) closeSheet(); };
+  sheetEl.innerHTML = `<div class="sheet">
+    <div class="grab"></div>
+    <h3>${esc(it.t)}</h3>
+    <p>ليه ما اتعملش؟ ده مش عقاب، ده اللي بيقولنا نجيب إيه.</p>
+    <div class="chips" id="reasons">
+      ${BLOCK_REASONS.map((r, i) => `<button class="chip" data-r="${esc(r)}" onclick="pickReason(this)">${esc(r)}</button>`).join('')}
+    </div>
+    <button class="btn" onclick="saveBlocked('${areaId}','${itemId}')">سجّل</button>
+    <div class="btnrow"><button class="btn ghost" onclick="closeSheet()">إلغاء</button></div>
+  </div>`;
+  document.body.appendChild(sheetEl);
+}
+function pickReason (el) {
+  el.parentNode.querySelectorAll('.chip').forEach(c => c.classList.remove('on'));
+  el.classList.add('on');
+}
+async function saveBlocked (areaId, itemId) {
+  const on = document.querySelector('#reasons .chip.on');
+  if (!on) { toast('اختار السبب الأول'); return; }
+  const reason = on.getAttribute('data-r');
+  await putCheck(areaId, itemId, { status: 'blocked', reason });
+  closeSheet(); render(); toast('اتسجل');
+}
+
+/* ---------- photos ---------- */
+let photoCb = null;
+const camEl = document.getElementById('camera');
+camEl.addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    const id = await storePhoto(f);
+    const cb = photoCb; photoCb = null;
+    if (cb) cb(id);
+  } catch (err) { toast('الصورة ما اتحفظتش، جرّب تاني'); }
+});
+function shootPhoto (areaId, itemId) {
+  photoCb = async id => {
+    await putCheck(areaId, itemId, { status: 'done', photoId: id });
+    S.lastPhoto = { id, areaId, ts: Date.now() };
+    closeSheet(); render(); toast('تم · +1 نقطة');
+  };
+  camEl.click();
+}
+async function reusePhoto (areaId, itemId) {
+  if (!S.lastPhoto) return;
+  await putCheck(areaId, itemId, { status: 'done', photoId: S.lastPhoto.id });
+  closeSheet(); render(); toast('تم · +1 نقطة');
+}
+function storePhoto (file) {
+  return new Promise((res, rej) => {
+    const fr = new FileReader();
+    fr.onload = () => {
+      const img = new Image();
+      img.onload = async () => {
+        const max = 900;
+        let w = img.width, h = img.height;
+        const sc = Math.min(1, max / Math.max(w, h));
+        w = Math.round(w * sc); h = Math.round(h * sc);
+        const cv = document.createElement('canvas');
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        const url = cv.toDataURL('image/jpeg', 0.6);
+        const id = 'p' + Date.now() + Math.random().toString(36).slice(2, 7);
+        await dbPut('photos', { url, ts: Date.now(), clinicId: CLINIC_ID }, id);
+        S.photos[id] = { url };
+        res(id);
+      };
+      img.onerror = rej;
+      img.src = fr.result;
+    };
+    fr.onerror = rej;
+    fr.readAsDataURL(file);
+  });
+}
+async function putCheck (areaId, itemId, patch) {
+  const d = dkey(); const k = ckey(d, areaId, itemId);
+  const u = me();
+  const prev = S.checks[k] || {};
+  if (patch.status === 'done' && !patch.photoId && !prev.photoId) { toast('البند لازمه صورة'); return; }
+  const val = Object.assign({ clinicId: CLINIC_ID, date: d, chairId: chairOf(areaId), areaId, itemId, staffId: u.id, ts: nowTime(), synced: false }, prev, patch);
+  if (patch.status === 'done' && prev.status !== 'done') { val.ts = nowTime(); val.staffId = u.id; }
+  S.checks[k] = val;
+  await dbPut('checks', val, k);
+}
+async function clearCheck (areaId, itemId) {
+  const d = dkey(); const k = ckey(d, areaId, itemId);
+  delete S.checks[k];
+  await dbDel('checks', k);
+  closeSheet(); render(); toast('اتشالت');
+}
+</script>
+<script>
+/* ---------- supervisor ---------- */
+function viewSup () {
+  const d = dkey(); const st = dayStats(d);
+  const assistants = S.staff.filter(s => s.role === 'assistant' && s.active);
+  const days = [];
+  for (let i = 6; i >= 0; i--) days.push(addDays(d, -i));
+  const blockers = Object.keys(S.checks).map(k => S.checks[k]).filter(c => c.date === d && c.status === 'blocked');
+  const u = me();
+  return `${header('', 'لوحة المشرف', { gear: u.role !== 'anon' })}
+  <div class="wrap" style="padding-top:14px">
+    <div class="card">
+      <div class="spread">
+        <div>
+          <p class="eyebrow">${esc(dayLabel(d))}</p>
+          <div class="score" style="margin-top:8px"><span class="n">${st.done}<span style="font-size:1.2rem;color:var(--muted)">/${st.total}</span></span><span class="u">بند</span></div>
+        </div>
+        <div style="text-align:center">
+          <div style="font-size:1.5rem;font-weight:700;color:var(--gold)">${st.areasDone}/${st.areasTotal}</div>
+          <div class="small muted">مناطق كاملة</div>
+        </div>
+      </div>
+      <div style="margin-top:14px"><div class="bar"><i style="width:${st.pct}%"></i></div></div>
+      ${st.full ? '<p class="small" style="color:var(--ok);margin-top:10px">اليوم كامل ✓</p>' : `<p class="small muted" style="margin-top:10px">ناقص ${st.total - st.done} بند</p>`}
+    </div>
+
+    <p class="eyebrow" style="margin:18px 0 6px">الكراسي النهاردة</p>
+    <div class="card">
+      ${CHAIRS.map(c => {
+        const cs = chairStats(d, c.id);
+        return `<div class="person">
+          <span class="nm">${esc(c.name)}<div class="mini"><i style="width:${cs.pct}%"></i></div></span>
+          <span class="pts">${cs.done}/${cs.total}</span>
+        </div>`;
+      }).join('')}
+      ${(() => {
+        let dn = 0, tt = 0;
+        AREAS.filter(a => a.scope === 'shared').forEach(a => a.items.filter(i => i.freq !== 'weekly').forEach(i => {
+          tt++; const c = itemStateAt(d, 'shared', a.id, i.id); if (c && c.status === 'done') dn++;
+        }));
+        return `<div class="person">
+          <span class="nm">مشترك — أرضية وتعقيم<div class="mini"><i style="width:${tt ? Math.round(dn / tt * 100) : 0}%"></i></div></span>
+          <span class="pts">${dn}/${tt}</span></div>`;
+      })()}
+    </div>
+
+    <p class="eyebrow" style="margin:18px 0 6px">نقط المساعدين النهاردة</p>
+    <div class="card">
+      ${assistants.length ? assistants.map(s => {
+        const p = staffPoints(s.id, d);
+        const max = Math.max(1, ...assistants.map(x => staffPoints(x.id, d).pts));
+        return `<div class="person">
+          <span class="nm">${esc(s.name)}<div class="mini"><i style="width:${Math.round(p.pts / max * 100)}%"></i></div></span>
+          <span class="pts">${p.pts}</span>
+        </div>`;
+      }).join('') : '<p class="blank">مفيش مساعدين</p>'}
+    </div>
+
+    <p class="eyebrow" style="margin:18px 0 6px">الأسبوع</p>
+    <div class="card">
+      <table class="week">
+        <tr><th>الاسم</th>${days.map(x => `<th>${x.slice(8)}</th>`).join('')}<th>المجموع</th></tr>
+        ${assistants.map(s => {
+          const vals = days.map(x => staffPoints(s.id, x).pts);
+          const tot = vals.reduce((a, b) => a + b, 0);
+          return `<tr><td>${esc(s.name)}</td>${vals.map(v => `<td>${v || '·'}</td>`).join('')}<td style="color:var(--gold)">${tot}</td></tr>`;
+        }).join('')}
+        <tr><td class="muted">اليوم كامل</td>${days.map(x => `<td>${dayStats(x).full ? '✓' : '·'}</td>`).join('')}<td></td></tr>
+      </table>
+    </div>
+
+    <p class="eyebrow" style="margin:18px 0 6px">المتعطل النهاردة</p>
+    <div class="card">
+      ${blockers.length ? blockers.map(b => {
+        const a = AREAS.find(x => x.id === b.areaId);
+        const it = a && a.items.find(x => x.id === b.itemId);
+        const who = S.staff.find(s => s.id === b.staffId);
+        return `<div class="person"><span class="nm">${esc(it ? it.t : b.itemId)}<i style="display:block;font-style:normal;font-size:.76rem;color:var(--muted)">${esc(a ? a.name : '')} · ${esc(who ? who.name : '')} · ${esc(b.reason || '')}</i></span></div>`;
+      }).join('') : '<p class="blank">مفيش حاجة متعطلة</p>'}
+    </div>
+
+    <div class="btnrow" style="margin-top:16px">
+      <button class="btn soft" onclick="go('staff')">الموظفين</button>
+      <button class="btn soft" onclick="printDay()">تقرير اليوم</button>
+    </div>
+    <p class="footer">البيانات على الجهاز ده · ${S.staff.filter(s => s.active).length} حسابات</p>
+  </div>`;
+}
+
+/* ---------- staff ---------- */
+function viewStaff () {
+  return `${header('الموظفين', 'إضافة وتعطيل وتغيير الأرقام', { back: 'sup' })}
+  <div class="wrap" style="padding-top:14px">
+    <div class="card">
+      ${S.staff.map(s => `<div class="person">
+        <span class="nm">${esc(s.name)}<i style="display:block;font-style:normal;font-size:.74rem;color:var(--muted)">
+          ${s.role === 'assistant' ? 'مساعد' : 'مشرف'}${s.active ? '' : ' · موقوف'}</i></span>
+        <button class="btn ghost sm" onclick="editStaff('${s.id}')">تعديل</button>
+      </div>`).join('')}
+    </div>
+    <div class="btnrow"><button class="btn" onclick="addStaff()">+ مساعد جديد</button></div>
+    <p class="footer">لو مساعد مشي، وقّفه بدل ما تمسحه. تاريخه بيفضل مكانه.</p>
+  </div>`;
+}
+function editStaff (id) {
+  const s = S.staff.find(x => x.id === id);
+  closeSheet();
+  sheetEl = document.createElement('div');
+  sheetEl.className = 'sheetwrap';
+  sheetEl.onclick = e => { if (e.target === sheetEl) closeSheet(); };
+  sheetEl.innerHTML = `<div class="sheet">
+    <div class="grab"></div>
+    <h3>${esc(s.name)}</h3>
+    <label class="f">الاسم</label>
+    <input type="text" id="ed-name" value="${esc(s.name)}">
+    <label class="f">الرقم السري (٤ أرقام)</label>
+    <input type="number" id="ed-pin" value="${esc(s.pin)}" inputmode="numeric">
+    <div class="btnrow">
+      <button class="btn" onclick="saveStaff('${id}')">حفظ</button>
+      <button class="btn ghost" onclick="toggleStaff('${id}')">${s.active ? 'إيقاف' : 'تفعيل'}</button>
+    </div>
+  </div>`;
+  document.body.appendChild(sheetEl);
+}
+async function saveStaff (id) {
+  const s = S.staff.find(x => x.id === id);
+  const nm = document.getElementById('ed-name').value.trim();
+  const pin = document.getElementById('ed-pin').value.trim();
+  if (nm) s.name = nm;
+  if (/^\d{3,6}$/.test(pin)) s.pin = pin; else { toast('الرقم لازم ٣ لـ ٦ أرقام'); return; }
+  await dbPut('kv', S.staff, 'staff');
+  closeSheet(); render(); toast('اتحفظ');
+}
+async function toggleStaff (id) {
+  const s = S.staff.find(x => x.id === id);
+  if (s.role !== 'assistant') { toast('المشرفين مايتوقفوش'); return; }
+  s.active = !s.active;
+  await dbPut('kv', S.staff, 'staff');
+  closeSheet(); render(); toast(s.active ? 'اتفعّل' : 'اتوقف');
+}
+async function addStaff () {
+  const n = S.staff.filter(s => s.role === 'assistant').length + 1;
+  S.staff.push({ id: 'a' + Date.now(), name: 'مساعد ' + n, role: 'assistant', pin: '1234', active: true });
+  await dbPut('kv', S.staff, 'staff');
+  render(); toast('اتضاف — غيّر الاسم والرقم');
+}
+
+/* ---------- settings ---------- */
+function viewSettings () {
+  const u = me();
+  return `${header('الإعدادات', CLINIC.name, { back: isSup() ? 'sup' : 'home' })}
+  <div class="wrap" style="padding-top:14px">
+    <div class="card">
+      <p class="eyebrow">الحساب</p>
+      <p class="small" style="margin-top:8px">${esc(u.name)} · ${u.role === 'assistant' ? 'مساعد' : 'مشرف'}</p>
+      <label class="f">رقمك السري</label>
+      <input type="number" id="my-pin" inputmode="numeric" placeholder="٤ أرقام">
+      <div class="btnrow"><button class="btn soft" onclick="saveMyPin()">غيّر رقمي</button></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <p class="eyebrow">البيانات</p>
+      <p class="small muted" style="margin-top:8px">كل حاجة محفوظة على الجهاز ده. اعمل نسخة احتياطية كل فترة.</p>
+      <div class="btnrow"><button class="btn soft" onclick="exportData()">نسخة احتياطية</button></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <p class="eyebrow">أسماء المناطق</p>
+      <p class="small muted" style="margin-top:6px">لو حاجة اسمها مختلف عندكم، غيّرها هنا.</p>
+      ${AREAS.map(a => `<label class="f">${esc(a.short)}</label><input type="text" id="nm-${a.id}" value="${esc(a.name)}">`).join('')}
+      <div class="btnrow"><button class="btn soft" onclick="saveAreaNames()">حفظ الأسماء</button></div>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <p class="eyebrow">خطير</p>
+      <div class="btnrow"><button class="btn ghost" onclick="wipe()">مسح بيانات النهاردة</button></div>
+    </div>
+    <p class="footer">قائمة النظافة والتعقيم · ${esc(CLINIC.name)} · إصدار ١</p>
+  </div>`;
+}
+async function saveAreaNames () {
+  const ov = {};
+  AREAS.forEach(a => {
+    const el = document.getElementById('nm-' + a.id);
+    if (el && el.value.trim() && el.value.trim() !== a.name) { ov[a.id] = el.value.trim(); a.name = el.value.trim(); }
+  });
+  const prev = (await dbGet('kv', 'areaNames')) || {};
+  await dbPut('kv', Object.assign(prev, ov), 'areaNames');
+  render(); toast('الأسماء اتحفظت');
+}
+async function saveMyPin () {
+  const v = document.getElementById('my-pin').value.trim();
+  if (!/^\d{3,6}$/.test(v)) { toast('الرقم لازم ٣ لـ ٦ أرقام'); return; }
+  const u = me(); u.pin = v;
+  await dbPut('kv', S.staff, 'staff');
+  toast('اتغير');
+}
+async function exportData () {
+  const checks = await dbAll('checks');
+  const photos = {};
+  const ids = [...new Set(checks.map(c => c.photoId).filter(Boolean))];
+  for (const id of ids) { const p = await dbGet('photos', id); if (p) photos[id] = p.url; }
+  const blob = new Blob([JSON.stringify({ clinic: CLINIC_ID, at: new Date().toISOString(), checks, photos }, null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'albair-' + dkey() + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  toast('النسخة اتنزلت');
+}
+async function wipe () {
+  if (!confirm('مسح كل بيانات النهاردة؟')) return;
+  const d = dkey();
+  const all = await dbAll('checks');
+  for (const c of all) { if (c.date === d) await dbDel('checks', c.date + '|' + c.chairId + '|' + c.areaId + '|' + c.itemId); }
+  S.checks = {};
+  const all2 = await dbAll('checks');
+  all2.forEach(c => { S.checks[c.date + '|' + c.chairId + '|' + c.areaId + '|' + c.itemId] = c; });
+  render(); toast('اتمسحت');
+}
+
+/* ---------- print ---------- */
+function printDay () {
+  const d = dkey();
+  let rows = '';
+  const blocks = [];
+  CHAIRS.forEach(ch => blocks.push({ title: ch.name, chair: ch.id, areas: AREAS.filter(a => a.scope === 'chair') }));
+  blocks.push({ title: 'مشترك', chair: 'shared', areas: AREAS.filter(a => a.scope === 'shared') });
+  blocks.forEach(b => {
+    rows += `<tr><td colspan="3" style="background:#ddd"><b>${esc(b.title)}</b></td></tr>`;
+    b.areas.forEach(a => {
+      rows += `<tr><td colspan="3" style="background:#f2f2f2"><b>${esc(a.name)}</b></td></tr>`;
+      a.items.forEach(it => {
+        const c = itemStateAt(d, b.chair, a.id, it.id);
+        const who = c ? (S.staff.find(s => s.id === c.staffId) || {}).name : '';
+        rows += `<tr><td>${esc(it.t)}</td><td>${c ? (c.status === 'done' ? '✓ ' + esc(c.ts) : 'متعطل: ' + esc(c.reason || '')) : '—'}</td><td>${esc(who || '')}</td></tr>`;
+      });
+    });
+  });
+  const w = window.open('', '_blank');
+  if (!w) { toast('المتصفح منع الفتح'); return; }
+  w.document.write(`<!doctype html><html dir="rtl"><meta charset="utf-8"><title>تقرير ${d}</title>
+  <style>body{font-family:Tahoma,Arial;padding:18px;font-size:12px}table{width:100%;border-collapse:collapse}
+  td{border-bottom:1px solid #ccc;padding:5px 6px;vertical-align:top}h2{font-size:15px}</style>
+  <h2>${esc(CLINIC.name)} — تقرير ${esc(dayLabel(d))}</h2>
+  <table>${rows}</table></html>`);
+  w.document.close();
+  setTimeout(() => w.print(), 400);
+}
+</script>
+<script>
+/* ---------- boot ---------- */
+window.onerror = (m, src, l) => { document.title = 'ERR ' + m + ' @' + l; };
+const QS = new URLSearchParams(location.search);
+const DEMO = QS.get('demo') === '1';
+
+async function boot () {
+  S.view = 'login'; render();          // first paint, before anything async
+  await openDB();
+  const names = await dbGet('kv', 'areaNames');
+  if (names) AREAS.forEach(a => { if (names[a.id]) a.name = names[a.id]; });
+  let staff = await dbGet('kv', 'staff');
+  if (!staff) { staff = seedStaff(); await dbPut('kv', staff, 'staff'); }
+  S.staff = staff;
+  const checks = await dbAll('checks');
+  checks.forEach(c => { S.checks[c.date + '|' + (c.chairId || 'shared') + '|' + c.areaId + '|' + c.itemId] = c; });
+  const today = dkey();
+  const ids = [...new Set(Object.values(S.checks).filter(c => c.date === today && c.photoId).map(c => c.photoId))];
+  for (const id of ids) { const p = await dbGet('photos', id); if (p) S.photos[id] = { url: p.url }; }
+  S.session = loadSession();
+  if (S.session && !S.staff.find(s => s.id === S.session.staffId)) S.session = null;
+  if (S.session) { const u = me(); S.view = u.role === 'assistant' ? 'home' : 'sup'; } else S.view = 'login';
+  if (DEMO) await seedDemo();
+  render();
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+/* demo data for previews only: ?demo=1&as=a1 */
+async function seedDemo () {
+  const seeded = Object.keys(S.checks).length > 0;
+  const d = dkey();
+  const photo = (label) => {
+    const cv = document.createElement('canvas'); cv.width = 400; cv.height = 300;
+    const g = cv.getContext('2d');
+    const grd = g.createLinearGradient(0, 0, 400, 300);
+    grd.addColorStop(0, '#17395C'); grd.addColorStop(1, '#0B1D33');
+    g.fillStyle = grd; g.fillRect(0, 0, 400, 300);
+    g.fillStyle = 'rgba(201,164,106,.85)';
+    g.font = 'bold 22px Tahoma'; g.textAlign = 'center';
+    g.fillText(label, 200, 150);
+    g.strokeStyle = 'rgba(201,164,106,.4)'; g.strokeRect(20, 20, 360, 260);
+    return cv.toDataURL('image/jpeg', 0.6);
+  };
+  const mk = async (chair, areaId, itemIds, who, status, reason) => {
+    if (seeded) return;
+    const a = AREAS.find(x => x.id === areaId);
+    const pid = 'demo-' + chair + '-' + areaId;
+    const url = photo(a.short + ' · ' + chair);
+    S.photos[pid] = { url }; await dbPut('photos', { url, ts: Date.now(), clinicId: CLINIC_ID }, pid);
+    for (const iid of itemIds) {
+      const rec = { clinicId: CLINIC_ID, date: d, chairId: chair, areaId, itemId: iid, staffId: who, ts: '09:' + String(10 + itemIds.indexOf(iid) * 7).slice(0, 2), status, photoId: status === 'done' ? pid : null, reason: reason || null, synced: false };
+      S.checks[d + '|' + chair + '|' + areaId + '|' + iid] = rec;
+      await dbPut('checks', rec, d + '|' + chair + '|' + areaId + '|' + iid);
+    }
+  };
+  await mk('c1', 'open', ['o1', 'o2', 'o3', 'o4', 'o5', 'o6'], 'a1', 'done');
+  await mk('c1', 'close', ['c1', 'c2', 'c3', 'c4'], 'a1', 'done');
+  await mk('c2', 'open', ['o1', 'o2', 'o3', 'o4'], 'a2', 'done');
+  await mk('c2', 'close', ['c1', 'c2'], 'a2', 'done');
+  await mk('shared', 'floor', ['f1', 'f2'], 'a2', 'done');
+  await mk('shared', 'ster', ['s1', 's2'], 'a1', 'done');
+  if (!seeded) {
+    const blocked = { clinicId: CLINIC_ID, date: d, chairId: 'c1', areaId: 'counter', itemId: 'k1', staffId: 'a1', ts: '10:42', status: 'blocked', reason: 'مفيش وقت', synced: false };
+    S.checks[d + '|c1|counter|k1'] = blocked;
+    await dbPut('checks', blocked, d + '|c1|counter|k1');
+  }
+  const as = QS.get('as');
+  if (as) {
+    const u = S.staff.find(s => s.id === as);
+    if (u) { S.session = { staffId: u.id, ts: Date.now() }; S.view = u.role === 'assistant' ? 'home' : 'sup'; }
+  }
+  const sheet = QS.get('sheet');
+  if (sheet) { const [aid, iid] = sheet.split(':'); setTimeout(() => openItem(aid, iid), 120); }
+  const view = QS.get('view');
+  if (view) S.view = view;
+  const ar = QS.get('area');
+  if (ar) { S.view = 'area'; S.areaId = ar; }
+}
+
+window.addEventListener('online', () => { if (S.view === 'home' || S.view === 'sup') render(); });
+window.addEventListener('offline', () => { if (S.view === 'home' || S.view === 'sup') render(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && (S.view === 'home' || S.view === 'sup')) render(); });
+
+boot().catch(e => {
+  document.getElementById('app').innerHTML = '<div class="wrap" style="padding:40px 16px;text-align:center"><h2 style="color:#F8F4EC">المتصفح مش مسموح له يخزن البيانات</h2><p class="muted" style="margin-top:10px">افتح التطبيق في كروم أو سفاري، مش من داخل واتساب.</p></div>';
+});
+</script>
+</body>
+</html>
